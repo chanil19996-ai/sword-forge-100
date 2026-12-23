@@ -1,0 +1,25 @@
+{
+  "name": "sword-forge-100",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8080",
+    "start": "node --input-type=module -e \"import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; const dist=path.resolve('dist'); const port=Number(process.env.PORT||8080); const host=process.env.K_SERVICE?'0.0.0.0':'127.0.0.1'; const mime={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.ico':'image/x-icon'}; http.createServer((req,res)=>{const clean=(req.url||'/').split('?')[0]; let fp=path.join(dist,clean==='/'?'index.html':clean); if(!fp.startsWith(dist)||!fs.existsSync(fp)||fs.statSync(fp).isDirectory()) fp=path.join(dist,'index.html'); res.writeHead(200,{'Content-Type':mime[path.extname(fp)]||'application/octet-stream'}); fs.createReadStream(fp).pipe(res);}).listen(port,host,()=>console.log('http://localhost:'+port));\""
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
