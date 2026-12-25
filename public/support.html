@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Support & Probabilities — SWORD FORGE 100</title>
+    <style>
+      :root {
+        --bg: #0b0d14;
+        --card: #121521;
+        --border: #252a3d;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Hiragino Sans', 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px 20px;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+      .brand { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+      .langs { display: flex; gap: 6px; }
+      .langs button {
+        border: 1px solid var(--border);
+        background: #0d101a;
+        color: var(--muted);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .langs button.active {
+        background: var(--accent);
+        color: #111;
+        border-color: var(--accent);
+      }
+      h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; }
+      .meta { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+      h2 { font-size: 15px; margin: 22px 0 8px; color: #fde68a; }
+      p, li { font-size: 14px; color: #d1d5db; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 14px;
+        font-size: 13px;
+      }
+      th, td {
+        border: 1px solid var(--border);
+        padding: 7px 9px;
+        text-align: left;
+      }
+      th { background: #171b2b; color: #fcd34d; font-weight: 700; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+      .faq-item {
+        background: #0d101a;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .faq-q { font-weight: 700; color: #f3f4f6; margin-bottom: 4px; font-size: 14px; }
+      a { color: #60a5fa; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .footer {
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="top">
+        <div class="brand">SWORD FORGE 100</div>
+        <div class="langs" role="tablist" aria-label="Language selector">
+          <button type="button" data-lang="ko" class="active">한국어</button>
+          <button type="button" data-lang="ja">日本語</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <article id="content"></article>
+
+      <nav class="footer">
+        <a href="./privacy.html">Privacy / 개인정보처리방침</a>
+        <a href="./terms.html">Terms / 이용약관</a>
+      </nav>
+    </main>
+
+    <script>
+      // === EDITABLE CONFIGURATION ===
+      const APP_NAME = 'SWORD FORGE 100';
+      const APP_VERSION = 'v3.0.0';
+      const CONTACT_EMAIL = '[CONTACT_EMAIL]';
+
+      const COPY = {
+        ko: `
+          <h1>고객지원 및 확률 안내</h1>
+          <div class="meta">${APP_NAME} (${APP_VERSION}) · 오프라인 판타지 검강화 게임</div>
+
+          <h2>게임 소개</h2>
+          <p>${APP_NAME}은 녹슨 단검(+0강)부터 절대자의 영원검(+100강)까지 16단계 외형 진화와 접두사 재련, 10강 단위 검 상점, 3룬 공명 러시를 즐기는 순수 오프라인 검강화 게임입니다.</p>
+
+          <h2>자주 묻는 질문 (FAQ)</h2>
+          <div class="faq-item">
+            <div class="faq-q">Q. 인터넷 연결 없이 오프라인에서도 플레이할 수 있나요?</div>
+            <div>네. 모든 핵심 강화·상점·3룬 공명·도감·업적 콘텐츠는 100% 오프라인으로 동작합니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. 골드가 0원이 되면 어떻게 복구하나요?</div>
+            <div>+0강 검은 무료이며, 0→5강 구간은 강화비 0G · 하락 0% · 파괴 0%입니다. +5강까지 무료 강화 후 판매하면 즉시 시드 골드를 확보할 수 있습니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. 세이브 데이터는 어디에 저장되나요?</div>
+            <div>기기 내부 로컬 저장소에 자동 저장됩니다. 앱을 삭제하거나 [설정 → 데이터 초기화]를 누르면 데이터가 영구 삭제됩니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. 보상형 광고가 로드되지 않을 때는 어떻게 되나요?</div>
+            <div>보상형 광고는 100% 선택형 기능입니다. 오프라인이거나 광고를 불러올 수 없을 경우 안내 메시지만 표시되며 게임 진행에는 전혀 지장이 없습니다.</div>
+          </div>
+
+          <h2>투명 확률표 요약</h2>
+          <p><strong>1) 3룬 공명 확률표 (파편 20개 소모 · 합계 100%)</strong></p>
+          <table>
+            <thead><tr><th>공명 결과</th><th>보상 내용</th><th class="num">확률</th></tr></thead>
+            <tbody>
+              <tr><td>신화의 각성</td><td>10회 동안 파괴 0%, 성공 +10%p, 강화비 -50%</td><td class="num">5%</td></tr>
+              <tr><td>화염의 러시</td><td>7회 동안 파괴 0%, 성공 +6%p, 강화비 -30%</td><td class="num">13%</td></tr>
+              <tr><td>벼락의 축복</td><td>축복 주문서 2장 + 파괴방지권 2장</td><td class="num">15%</td></tr>
+              <tr><td>황금 연성</td><td>최고 달성 단계 기준 대량 골드 연성</td><td class="num">20%</td></tr>
+              <tr><td>이중 공명</td><td>파괴방지권 1장 + 보조 연성 골드</td><td class="num">32%</td></tr>
+              <tr><td>잔열 응축</td><td>장인의 기운 +40% + 소량 골드</td><td class="num">15%</td></tr>
+            </tbody>
+          </table>
+
+          <p><strong>2) 접두사 재련 가중치 (7종 · 현재 옵션 제외 가중 추첨)</strong></p>
+          <table>
+            <thead><tr><th>접두사</th><th>효과</th><th class="num">기본 비율</th></tr></thead>
+            <tbody>
+              <tr><td>탐욕의</td><td>판매가 +45%</td><td class="num">20%</td></tr>
+              <tr><td>단단한</td><td>파괴 확률 -5%p</td><td class="num">18%</td></tr>
+              <tr><td>절약의</td><td>강화 비용 -20%</td><td class="num">18%</td></tr>
+              <tr><td>행운의</td><td>성공 확률 +3%p</td><td class="num">15%</td></tr>
+              <tr><td>명품</td><td>판매가 +25%, 성공 +1.5%p</td><td class="num">13%</td></tr>
+              <tr><td>연금술의</td><td>파편 획득 +60%, 판매가 +15%</td><td class="num">12%</td></tr>
+              <tr><td>초월의</td><td>판매 +50%, 비용 -15%, 성공 +2.5%p, 파괴 -3%p</td><td class="num">4%</td></tr>
+            </tbody>
+          </table>
+          <p>※ 각 강화 단계별 성공·유지·하락·파괴 확률은 메인 화면 하단에 실시간으로 공개되며, 대성공(+2강, 98강 이하) 1.5% 및 히든 변이(+20/+50/+80강 돌파 시) 3% 확률이 적용됩니다.</p>
+
+          <h2>문의하기</h2>
+          <p>버그 제보 및 문의 이메일: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+        ja: `
+          <h1>サポート・確率公開</h1>
+          <div class="meta">${APP_NAME} (${APP_VERSION}) · オフライン剣強化ファンタジー</div>
+
+          <h2>ゲーム紹介</h2>
+          <p>${APP_NAME}は、錆びた短剣（+0）から絶対者の永遠剣（+100）まで16段階の進化・接頭辞の再錬・10段階ショップ・3ルーン共鳴ラッシュを楽しめる完全オフライン対応の剣強化ゲームです。</p>
+
+          <h2>よくある質問（FAQ）</h2>
+          <div class="faq-item">
+            <div class="faq-q">Q. オフラインでも遊べますか？</div>
+            <div>はい。強化・ショップ・3ルーン共鳴・図鑑・実績はすべてオフラインで動作します。</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. ゴールドが0になった場合はどうなりますか？</div>
+            <div>0→5強化は費用0G・下落0%・破壊0%です。+5まで無料強化して売却すれば即座に資金を回復できます。</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. セーブデータはどこに保存されますか？</div>
+            <div>端末内のローカルストレージに自動保存されます。アプリ削除または［設定 → データ初期化］で完全削除されます。</div>
+          </div>
+
+          <h2>確率表（抜粋）</h2>
+          <p><strong>3ルーン共鳴（破片20個消費・合計100%）</strong></p>
+          <table>
+            <thead><tr><th>結果</th><th>内容</th><th class="num">確率</th></tr></thead>
+            <tbody>
+              <tr><td>神話の覚醒</td><td>10回 破壊0%、成功+10%p、費用-50%</td><td class="num">5%</td></tr>
+              <tr><td>炎のラッシュ</td><td>7回 破壊0%、成功+6%p、費用-30%</td><td class="num">13%</td></tr>
+              <tr><td>雷の祝福</td><td>祝福の巻物×2 + 破壊防止券×2</td><td class="num">15%</td></tr>
+              <tr><td>黄金錬成</td><td>最高強化段階に応じた大量ゴールド</td><td class="num">20%</td></tr>
+              <tr><td>二重共鳴</td><td>破壊防止券×1 + 補助ゴールド</td><td class="num">32%</td></tr>
+              <tr><td>残熱凝縮</td><td>職人の気迫+40% + ゴールド</td><td class="num">15%</td></tr>
+            </tbody>
+          </table>
+
+          <h2>お問い合わせ</h2>
+          <p>サポート連絡先: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+        en: `
+          <h1>Support & Probability Guide</h1>
+          <div class="meta">${APP_NAME} (${APP_VERSION}) · Offline Fantasy Sword Forging</div>
+
+          <h2>About the Game</h2>
+          <p>${APP_NAME} is a pure offline sword-forging game where you temper blades from +0 up to +100 across 16 visual evolutions, prefix reforging, 10-level sword shops, and 3-rune resonance rushes.</p>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-item">
+            <div class="faq-q">Q. Can I play completely offline?</div>
+            <div>Yes. All core forging, shop, 3-rune resonance, codex, and achievement features run 100% offline.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. What happens if I run out of Gold?</div>
+            <div>Forging from +0 to +5 costs 0G with 0% downgrade and 0% destruction risk. Enhance to +5 for free and sell it anytime to rebuild your funds.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. Where is my save stored?</div>
+            <div>Progress is automatically saved locally on your device. Uninstalling the app or tapping [Settings → Reset Save Data] permanently deletes it.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. Are rewarded ads mandatory?</div>
+            <div>No. Rewarded ads are 100% optional. If offline or unavailable, a brief notice appears without interrupting play.</div>
+          </div>
+
+          <h2>Transparent Probability Summary</h2>
+          <p><strong>1) 3-Rune Resonance (20 Shards · Total 100%)</strong></p>
+          <table>
+            <thead><tr><th>Outcome</th><th>Reward</th><th class="num">Chance</th></tr></thead>
+            <tbody>
+              <tr><td>Mythic Awakening</td><td>10 attempts: 0% Break, +10%p Success, -50% Cost</td><td class="num">5%</td></tr>
+              <tr><td>Flame Rush</td><td>7 attempts: 0% Break, +6%p Success, -30% Cost</td><td class="num">13%</td></tr>
+              <tr><td>Thunder Blessing</td><td>2 Blessing Scrolls + 2 Protection Tickets</td><td class="num">15%</td></tr>
+              <tr><td>Gold Alchemy</td><td>Large Gold synthesis scaled to best level</td><td class="num">20%</td></tr>
+              <tr><td>Twin Resonance</td><td>1 Protection Ticket + Bonus Gold</td><td class="num">32%</td></tr>
+              <tr><td>Ember Charge</td><td>+40% Craftsman's Energy + Gold</td><td class="num">15%</td></tr>
+            </tbody>
+          </table>
+
+          <p><strong>2) Prefix Reforge Weights (7 Prefixes · Excludes Current)</strong></p>
+          <table>
+            <thead><tr><th>Prefix</th><th>Bonus</th><th class="num">Base Weight</th></tr></thead>
+            <tbody>
+              <tr><td>Greedy</td><td>Sell Value +45%</td><td class="num">20%</td></tr>
+              <tr><td>Sturdy</td><td>Break Chance -5%p</td><td class="num">18%</td></tr>
+              <tr><td>Frugal</td><td>Enhance Cost -20%</td><td class="num">18%</td></tr>
+              <tr><td>Lucky</td><td>Success Rate +3%p</td><td class="num">15%</td></tr>
+              <tr><td>Masterwork</td><td>Sell +25%, Success +1.5%p</td><td class="num">13%</td></tr>
+              <tr><td>Alchemist</td><td>Shards +60%, Sell +15%</td><td class="num">12%</td></tr>
+              <tr><td>Mythic</td><td>Sell +50%, Cost -15%, Success +2.5%p, Break -3%p</td><td class="num">4%</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Contact Support</h2>
+          <p>Support Email: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+      };
+
+      const buttons = document.querySelectorAll('.langs button');
+      const contentEl = document.getElementById('content');
+
+      function render(lang) {
+        const safeLang = COPY[lang] ? lang : 'ko';
+        document.documentElement.lang = safeLang;
+        contentEl.innerHTML = COPY[safeLang];
+        buttons.forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === safeLang));
+      }
+
+      buttons.forEach((btn) => btn.addEventListener('click', () => render(btn.dataset.lang)));
+      const paramLang = new URLSearchParams(window.location.search).get('lang');
+      const navLang = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+      render(COPY[paramLang] ? paramLang : COPY[navLang] ? navLang : 'ko');
+    </script>
+  </body>
+</html>

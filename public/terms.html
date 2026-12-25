@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Terms of Service — SWORD FORGE 100</title>
+    <style>
+      :root {
+        --bg: #0b0d14;
+        --card: #121521;
+        --border: #252a3d;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Hiragino Sans', 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px 20px;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+      .brand { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+      .langs { display: flex; gap: 6px; }
+      .langs button {
+        border: 1px solid var(--border);
+        background: #0d101a;
+        color: var(--muted);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .langs button.active {
+        background: var(--accent);
+        color: #111;
+        border-color: var(--accent);
+      }
+      h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; }
+      .meta { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+      h2 { font-size: 15px; margin: 20px 0 8px; color: #fde68a; }
+      p, li { font-size: 14px; color: #d1d5db; }
+      ul { padding-left: 20px; margin: 6px 0; }
+      a { color: #60a5fa; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .footer {
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="top">
+        <div class="brand">SWORD FORGE 100</div>
+        <div class="langs" role="tablist" aria-label="Language selector">
+          <button type="button" data-lang="ko" class="active">한국어</button>
+          <button type="button" data-lang="ja">日本語</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <article id="content"></article>
+
+      <nav class="footer">
+        <a href="./privacy.html">Privacy / 개인정보처리방침</a>
+        <a href="./support.html">Support / 고객지원</a>
+      </nav>
+    </main>
+
+    <script>
+      // === EDITABLE CONFIGURATION ===
+      const APP_NAME = 'SWORD FORGE 100';
+      const EFFECTIVE_DATE = '2026-12-25';
+      const CONTACT_EMAIL = '[CONTACT_EMAIL]';
+
+      const COPY = {
+        ko: `
+          <h1>서비스 이용약관</h1>
+          <div class="meta">최종 시행일: ${EFFECTIVE_DATE} · 앱 이름: ${APP_NAME}</div>
+
+          <h2>1. 서비스 성격 및 이용 조건</h2>
+          <p>${APP_NAME}(이하 "앱")은 무료로 제공되는 싱글플레이 오프라인 판타지 대장간 게임입니다. 이용자는 본 약관에 동의함으로써 앱을 개인적·비상업적 용도로 이용할 수 있습니다.</p>
+
+          <h2>2. 가상 재화 및 아이템</h2>
+          <ul>
+            <li>앱 내의 모든 가상 재화 및 아이템(골드, 검의 파편, 축복의 주문서, 파괴방지권, 강화된 검 등)은 게임 플레이를 위한 디지털 요소이며 현실 세계의 화폐 가치를 갖지 않습니다.</li>
+            <li>가상 재화 및 아이템은 현금으로 환전하거나 타인에게 양도·매매·거래할 수 없습니다.</li>
+          </ul>
+
+          <h2>3. 로컬 저장소 및 데이터 복구 제한</h2>
+          <p>본 앱은 별도의 클라우드 계정 없이 이용자 기기 내부 저장소에만 게임 데이터를 저장합니다. 기기 분실, 파손, 기기 변경, OS 초기화, 앱 삭제 또는 이용자 본인의 초기화 실행으로 인해 손실된 데이터는 개발자가 복구할 수 없습니다.</p>
+
+          <h2>4. 확률형 콘텐츠의 투명한 공개</h2>
+          <p>강화 성공·유지·하락·파괴 확률, 접두사 재련 가중치, 대장간 3룬 공명 확률은 앱 내 확률표 및 고객지원 페이지에 투명하게 공개되어 있으며, 모든 연출은 실제 확률 판정 결과와 일치하도록 설계되었습니다.</p>
+
+          <h2>5. 선택형 보상형 광고</h2>
+          <p>이용자는 원할 때에만 선택적으로 보상형 광고를 시청하여 게임 내 보조 재화를 획득할 수 있습니다. 네트워크 환경이나 광고 재고 상황에 따라 광고가 일시적으로 제공되지 않을 수 있으며, 이는 게임의 핵심 플레이를 제한하지 않습니다.</p>
+
+          <h2>6. 지식재산권 및 면책</h2>
+          <p>앱의 코드, 디자인, 그래픽 및 텍스트에 대한 권리는 개발자에게 귀속됩니다. 관련 법령이 허용하는 범위 내에서 앱은 "있는 그대로(AS-IS)" 제공됩니다.</p>
+
+          <h2>7. 문의처</h2>
+          <p>약관 관련 문의: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+        ja: `
+          <h1>利用規約</h1>
+          <div class="meta">施行日: ${EFFECTIVE_DATE} · アプリ名: ${APP_NAME}</div>
+
+          <h2>1. サービスの性質</h2>
+          <p>${APP_NAME}（以下「本アプリ」）は無料で提供するオフライン対応のシングルプレイ用ファンタジー鍛冶ゲームです。個人かつ非商用の範囲でご利用いただけます。</p>
+
+          <h2>2. 仮想アイテム・ゲーム内通貨</h2>
+          <ul>
+            <li>ゴールド、破片、巻物、強化済みの剣などのゲーム内要素は娯楽目的のデジタルデータであり、現実の金銭的価値を有しません。</li>
+            <li>これらを現金に換金したり、第三者へ譲渡・売買することは禁止されています。</li>
+          </ul>
+
+          <h2>3. ローカル保存とデータ復旧不可について</h2>
+          <p>セーブデータは端末内にのみ保存されます。端末の紛失・故障・機種変更・アプリのアンインストールや初期化操作により失われたデータは復旧できません。</p>
+
+          <h2>4. 確率情報の開示</h2>
+          <p>強化確率、接頭辞の再錬確率、3ルーン共鳴の確率はアプリ内およびサポートページにて透明に公開しており、実際の判定ロジックと完全に一致しています。</p>
+
+          <h2>5. 任意視聴型リワード広告</h2>
+          <p>報酬付き広告の視聴は完全に任意です。通信環境や在庫状況により広告が表示されない場合がありますが、オフラインでの基本プレイには影響しません。</p>
+
+          <h2>6. お問い合わせ</h2>
+          <p>本規約に関するお問い合わせ: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+        en: `
+          <h1>Terms of Service</h1>
+          <div class="meta">Effective Date: ${EFFECTIVE_DATE} · Application: ${APP_NAME}</div>
+
+          <h2>1. Service Overview</h2>
+          <p>${APP_NAME} ("the App") is a free-to-play, offline-capable single-player fantasy sword forging game provided for personal, non-commercial entertainment.</p>
+
+          <h2>2. Virtual Currency & Items</h2>
+          <ul>
+            <li>All in-game items and currencies (Gold, Shards, Scrolls, Protection Tickets, and Swords) are virtual elements with no real-world monetary value.</li>
+            <li>Virtual items cannot be redeemed for cash, exchanged for real-world value, sold, or transferred to other users.</li>
+          </ul>
+
+          <h2>3. Local Storage & No Cloud Recovery</h2>
+          <p>Game progress is stored locally on your device without cloud accounts. The developer cannot recover data lost due to device loss, hardware failure, OS resets, uninstalling the App, or manual save resets.</p>
+
+          <h2>4. Transparent Probability Disclosure</h2>
+          <p>All probabilistic mechanics—including sword enhancement odds, prefix reforge weights, and 3-rune resonance outcomes—are transparently disclosed in-app and on the Support page, and strictly match the actual calculation engine.</p>
+
+          <h2>5. Optional Rewarded Ads</h2>
+          <p>Rewarded video advertisements are 100% optional. Ad availability depends on network connectivity and ad inventory and never blocks core offline gameplay.</p>
+
+          <h2>6. Intellectual Property & Disclaimer</h2>
+          <p>All assets, code, and content remain the property of the developer. To the fullest extent permitted by law, the App is provided "as is" without warranties of any kind.</p>
+
+          <h2>7. Contact</h2>
+          <p>Questions regarding these Terms: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+      };
+
+      const buttons = document.querySelectorAll('.langs button');
+      const contentEl = document.getElementById('content');
+
+      function render(lang) {
+        const safeLang = COPY[lang] ? lang : 'ko';
+        document.documentElement.lang = safeLang;
+        contentEl.innerHTML = COPY[safeLang];
+        buttons.forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === safeLang));
+      }
+
+      buttons.forEach((btn) => btn.addEventListener('click', () => render(btn.dataset.lang)));
+      const paramLang = new URLSearchParams(window.location.search).get('lang');
+      const navLang = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+      render(COPY[paramLang] ? paramLang : COPY[navLang] ? navLang : 'ko');
+    </script>
+  </body>
+</html>

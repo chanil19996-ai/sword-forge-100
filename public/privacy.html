@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Privacy Policy — SWORD FORGE 100</title>
+    <style>
+      :root {
+        --bg: #0b0d14;
+        --card: #121521;
+        --border: #252a3d;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Hiragino Sans', 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px 20px;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .langs {
+        display: flex;
+        gap: 6px;
+      }
+      .langs button {
+        border: 1px solid var(--border);
+        background: #0d101a;
+        color: var(--muted);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .langs button.active {
+        background: var(--accent);
+        color: #111;
+        border-color: var(--accent);
+      }
+      h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; }
+      .meta { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+      h2 { font-size: 15px; margin: 20px 0 8px; color: #fde68a; }
+      p, li { font-size: 14px; color: #d1d5db; }
+      ul { padding-left: 20px; margin: 6px 0; }
+      a { color: #60a5fa; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .footer {
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="top">
+        <div class="brand">SWORD FORGE 100</div>
+        <div class="langs" role="tablist" aria-label="Language selector">
+          <button type="button" data-lang="ko" class="active">한국어</button>
+          <button type="button" data-lang="ja">日本語</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <article id="content"></article>
+
+      <nav class="footer">
+        <a href="./terms.html">Terms / 이용약관</a>
+        <a href="./support.html">Support / 고객지원</a>
+      </nav>
+    </main>
+
+    <script>
+      // === EDITABLE CONFIGURATION ===
+      const APP_NAME = 'SWORD FORGE 100';
+      const EFFECTIVE_DATE = '2026-12-25';
+      const CONTACT_EMAIL = '[CONTACT_EMAIL]';
+
+      const COPY = {
+        ko: `
+          <h1>개인정보처리방침</h1>
+          <div class="meta">최종 시행일: ${EFFECTIVE_DATE} · 앱 이름: ${APP_NAME}</div>
+
+          <h2>1. 수집하는 개인정보 및 저장 방식</h2>
+          <p>${APP_NAME}(이하 "앱")은 별도의 회원 가입 절차나 자체 백엔드 서버를 운영하지 않습니다. 개발자는 이용자의 이름, 이메일, 전화번호 등 개인식별정보를 직접 수집하거나 저장하지 않습니다.</p>
+          <p>게임 진행 기록(보유 골드, 검 강화 단계, 파편, 업적 및 설정 등)은 오직 이용자 기기 내부의 로컬 저장소(LocalStorage 및 기기 네이티브 저장소)에만 보관됩니다.</p>
+
+          <h2>2. 제3자 SDK 및 광고 서비스(Google AdMob) 고지</h2>
+          <p>앱은 이용자가 자발적으로 선택하는 보상형 광고 제공을 위해 Google AdMob SDK를 포함할 수 있습니다. 보상형 광고 기능이 활성화되어 광고가 요청되는 경우, Google LLC 및 그 파트너사는 Google의 개인정보처리방침에 따라 아래 정보를 처리할 수 있습니다.</p>
+          <ul>
+            <li>광고 식별자(Android ADID / iOS IDFA, iOS에서는 이용자의 ATT 추적 허용 동의 시에만 사용)</li>
+            <li>기기 정보(기기 모델, OS 버전, 화면 해상도, 언어 설정) 및 IP 주소 기반 대략적 지역 정보</li>
+            <li>광고 노출·클릭·보상 완료 여부 및 비식별 크래시·진단 로그</li>
+          </ul>
+          <p>자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 참고해 주세요.</p>
+
+          <h2>3. 데이터 보관 기간 및 삭제 방법</h2>
+          <p>게임 세이브 데이터는 기기에만 보관되며, 아래 방법으로 이용자가 언제든 즉시 영구 삭제할 수 있습니다.</p>
+          <ul>
+            <li>앱 내 <strong>[상점/도감 → 설정 → 데이터 초기화]</strong> 실행</li>
+            <li>기기의 앱 설정에서 데이터 삭제 또는 앱 삭제(언인스톨)</li>
+          </ul>
+
+          <h2>4. 아동의 개인정보 보호</h2>
+          <p>본 앱은 만 13세 미만(또는 거주 국가의 디지털 동의 연령 미만) 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다. 아동의 정보가 부적절하게 처리된 사례를 발견하시면 아래 문의처로 연락해 주세요.</p>
+
+          <h2>5. 방침 변경 및 문의처</h2>
+          <p>본 방침은 법령 또는 서비스 변경에 따라 업데이트될 수 있으며, 변경 시 본 페이지를 통해 고지합니다.</p>
+          <p>문의 이메일: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+        ja: `
+          <h1>プライバシーポリシー</h1>
+          <div class="meta">施行日: ${EFFECTIVE_DATE} · アプリ名: ${APP_NAME}</div>
+
+          <h2>1. 収集する情報とデータ保存方式</h2>
+          <p>${APP_NAME}（以下「本アプリ」）は会員登録機能および独自サーバーを持たず、開発者が氏名・メールアドレス・電話番号などの個人情報を直接収集・保存することはありません。</p>
+          <p>ゲームの進行データ（ゴールド、強化段階、破片、実績、設定など）は、利用者の端末内ローカルストレージのみに保存されます。</p>
+
+          <h2>2. 第三者SDKおよび広告配信（Google AdMob）について</h2>
+          <p>本アプリでは、利用者が任意で選択するリワード広告の提供のため Google AdMob SDK を利用する場合があります。広告が有効化され配信される際、Google LLC は Google プライバシーポリシーに従い以下の情報を処理することがあります。</p>
+          <ul>
+            <li>広告識別子（Android ADID / iOS IDFA。iOS では ATT 許可時のみ利用）</li>
+            <li>端末情報（機種、OS バージョン、言語設定）および IP アドレスに基づくおおよその地域情報</li>
+            <li>広告の表示・報酬付与に関する記録および非個人識別型の診断データ</li>
+          </ul>
+          <p>詳細は <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>をご確認ください。</p>
+
+          <h2>3. データの削除方法</h2>
+          <p>ローカル保存されたセーブデータは、以下の操作によりいつでも即座に完全削除できます。</p>
+          <ul>
+            <li>アプリ内の<strong>［ショップ/図鑑 → 設定 → データ初期化］</strong>を実行</li>
+            <li>端末から本アプリを削除（アンインストール）</li>
+          </ul>
+
+          <h2>4. お子様のプライバシー保護</h2>
+          <p>本アプリは13歳未満のお子様を主な対象としておらず、意図的にお子様の個人情報を収集することはありません。</p>
+
+          <h2>5. お問い合わせ</h2>
+          <p>本ポリシーに関するお問い合わせは下記メールアドレスまでご連絡ください。</p>
+          <p>連絡先: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+        en: `
+          <h1>Privacy Policy</h1>
+          <div class="meta">Effective Date: ${EFFECTIVE_DATE} · Application: ${APP_NAME}</div>
+
+          <h2>1. Information We Collect & Local Storage</h2>
+          <p>${APP_NAME} ("the App") does not require account registration and operates without proprietary game servers. The developer does not directly collect, store, or transmit personal identifiers such as your name, email address, or phone number.</p>
+          <p>All gameplay progress (gold, forged swords, shards, achievements, and preferences) is stored exclusively on your device's local storage.</p>
+
+          <h2>2. Third-Party SDKs & Rewarded Advertising (Google AdMob)</h2>
+          <p>The App may integrate Google AdMob to deliver optional, user-initiated rewarded video ads. When AdMob is active and an ad is requested, Google LLC and its partners may process the following data under Google's Privacy Policy:</p>
+          <ul>
+            <li>Advertising identifiers (Android ADID / iOS IDFA, accessed on iOS only if granted via App Tracking Transparency)</li>
+            <li>Device metadata (model, OS version, language) and approximate location derived from IP address</li>
+            <li>Ad interaction, reward verification, and anonymized diagnostic/crash metrics</li>
+          </ul>
+          <p>For details, please review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+
+          <h2>3. Data Retention & Deletion</h2>
+          <p>Because game progress is stored solely on your device, you can permanently delete all local data at any time by:</p>
+          <ul>
+            <li>Using <strong>[Shop/Codex → Settings → Reset Save Data]</strong> inside the App, or</li>
+            <li>Uninstalling the App from your device.</li>
+          </ul>
+
+          <h2>4. Children's Privacy</h2>
+          <p>This App is not directed to children under 13 (or the equivalent age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children.</p>
+
+          <h2>5. Changes & Contact</h2>
+          <p>We may update this Privacy Policy periodically. Updated versions will be posted on this page with a revised effective date.</p>
+          <p>Contact Email: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+        `,
+      };
+
+      const buttons = document.querySelectorAll('.langs button');
+      const contentEl = document.getElementById('content');
+
+      function render(lang) {
+        const safeLang = COPY[lang] ? lang : 'ko';
+        document.documentElement.lang = safeLang;
+        contentEl.innerHTML = COPY[safeLang];
+        buttons.forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === safeLang));
+      }
+
+      buttons.forEach((btn) => btn.addEventListener('click', () => render(btn.dataset.lang)));
+      const paramLang = new URLSearchParams(window.location.search).get('lang');
+      const navLang = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+      render(COPY[paramLang] ? paramLang : COPY[navLang] ? navLang : 'ko');
+    </script>
+  </body>
+</html>

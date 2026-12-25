@@ -1,19 +1,34 @@
 {
   "name": "sword-forge-100",
   "private": true,
-  "version": "1.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 8080",
+    "assets:generate": "capacitor-assets generate --iconBackgroundColor '#0b0d14' --splashBackgroundColor '#0b0d14'",
+    "cap:sync": "npm run build && npx cap sync",
+    "cap:android": "npm run cap:sync && npx cap open android",
+    "cap:ios": "npm run cap:sync && npx cap open ios",
     "start": "node --input-type=module -e \"import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; const dist=path.resolve('dist'); const port=Number(process.env.PORT||8080); const host=process.env.K_SERVICE?'0.0.0.0':'127.0.0.1'; const mime={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.ico':'image/x-icon'}; http.createServer((req,res)=>{const clean=(req.url||'/').split('?')[0]; let fp=path.join(dist,clean==='/'?'index.html':clean); if(!fp.startsWith(dist)||!fs.existsSync(fp)||fs.statSync(fp).isDirectory()) fp=path.join(dist,'index.html'); res.writeHead(200,{'Content-Type':mime[path.extname(fp)]||'application/octet-stream'}); fs.createReadStream(fp).pipe(res);}).listen(port,host,()=>console.log('http://localhost:'+port));\""
   },
   "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

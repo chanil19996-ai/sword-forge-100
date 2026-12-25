@@ -2,3 +2,16 @@ node_modules/
 dist/
 .env*
 *.tsbuildinfo
+
+# Capacitor native build outputs & secrets (keep source, manifests, icons tracked)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/key.properties
+*.keystore
+*.jks
+ios/App/Pods/
+ios/DerivedData/
+ios/App/build/
+build/

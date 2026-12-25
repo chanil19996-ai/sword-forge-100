@@ -10,14 +10,40 @@
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+.safe-top {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+
+.tablet-stage-bg {
+  background: radial-gradient(circle at 50% 35%, #151726 0%, #090a10 55%, #050508 100%);
+}
+
+.app-shell-frame {
+  width: 100%;
+  height: 100dvh;
+}
+
+@media (min-width: 560px) {
+  .app-shell-frame {
+    max-width: 480px;
+    box-shadow: 0 0 64px rgba(0, 0, 0, 0.85), 0 0 1px rgba(255, 255, 255, 0.12);
   }
 }
 
 @keyframes sword-float {
   0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
-  50% { transform: translateY(-7px) rotate(1.2deg); }
+  50% { transform: translateY(-8px) rotate(1.2deg); }
 }
 
 @keyframes forge-strike {
@@ -28,16 +54,36 @@
   100% { transform: translate(0, 0) scale(1); }
 }
 
+@keyframes omen-charge {
+  0% { transform: scale(1); filter: brightness(1); }
+  65% { transform: scale(0.92); filter: brightness(1.85); }
+  100% { transform: scale(1.08); filter: brightness(2.6); }
+}
+
+@keyframes crack-tremble {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  18% { transform: translate(-8px, 4px) rotate(-2deg); }
+  36% { transform: translate(8px, -4px) rotate(2deg); }
+  54% { transform: translate(-6px, -3px) rotate(-1.5deg); }
+  72% { transform: translate(6px, 3px) rotate(1.5deg); }
+}
+
+@keyframes lightning-flash {
+  0% { opacity: 0.95; transform: scaleY(1.1); }
+  35% { opacity: 0.85; }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
 @keyframes success-pop {
-  0% { transform: scale(0.9); filter: brightness(2.2); }
-  45% { transform: scale(1.12); filter: brightness(1.5); }
+  0% { transform: scale(0.88); filter: brightness(2.3); }
+  45% { transform: scale(1.14); filter: brightness(1.55); }
   100% { transform: scale(1); filter: brightness(1); }
 }
 
 @keyframes downgrade-drop {
-  0% { transform: translateY(0) scale(1); filter: hue-rotate(0deg); }
+  0% { transform: translateY(0) scale(1); }
   35% { transform: translateY(16px) scale(0.93); filter: brightness(0.75) saturate(1.8); }
-  100% { transform: translateY(0) scale(1); filter: none; }
+  100% { transform: translateY(0) scale(1); }
 }
 
 @keyframes destroy-shake {
@@ -69,8 +115,24 @@
 }
 
 @keyframes flash-fade {
-  0% { opacity: 0.75; }
+  0% { opacity: 0.78; }
   100% { opacity: 0; }
+}
+
+@keyframes rush-flame-glow {
+  0%, 100% { box-shadow: inset 0 0 26px rgba(249, 115, 22, 0.55), 0 0 24px rgba(249, 115, 22, 0.3); }
+  50% { box-shadow: inset 0 0 42px rgba(251, 146, 60, 0.8), 0 0 36px rgba(234, 88, 12, 0.5); }
+}
+
+@keyframes rush-mythic-glow {
+  0%, 100% { box-shadow: inset 0 0 30px rgba(250, 204, 21, 0.6), 0 0 28px rgba(250, 204, 21, 0.35); }
+  50% { box-shadow: inset 0 0 48px rgba(254, 240, 138, 0.85), 0 0 44px rgba(234, 179, 8, 0.55); }
+}
+
+@keyframes rune-ignite {
+  0% { transform: scale(0.75); filter: brightness(2.2); }
+  60% { transform: scale(1.12); filter: brightness(1.4); }
+  100% { transform: scale(1); filter: brightness(1); }
 }
 
 .animate-sword-float {
@@ -78,7 +140,19 @@
 }
 
 .animate-forge-strike {
-  animation: forge-strike 0.15s ease-in-out both;
+  animation: forge-strike 0.14s ease-in-out both;
+}
+
+.animate-omen-charge {
+  animation: omen-charge 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-crack-tremble {
+  animation: crack-tremble 0.35s ease-in-out both;
+}
+
+.animate-lightning-flash {
+  animation: lightning-flash 0.34s ease-out forwards;
 }
 
 .animate-success-pop {
@@ -98,7 +172,7 @@
 }
 
 .animate-banner-pop {
-  animation: banner-pop 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: banner-pop 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-aura-spin {
@@ -107,6 +181,18 @@
 
 .animate-flash-fade {
   animation: flash-fade 0.42s ease-out forwards;
+}
+
+.animate-rush-flame {
+  animation: rush-flame-glow 0.95s ease-in-out infinite;
+}
+
+.animate-rush-mythic {
+  animation: rush-mythic-glow 0.85s ease-in-out infinite;
+}
+
+.animate-rune-ignite {
+  animation: rune-ignite 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .tabular-nums {
