@@ -1,5 +1,8 @@
 # Codemagic CI/CD Configuration for SWORD FORGE 100 (Capacitor 8)
-# Configure signing secrets in Codemagic UI -> Environment variables before enabling release publishing.
+# Verified against project files:
+# - Capacitor CLI/Core: ^8.0.0 (requires Node >= 22.0.0)
+# - Android: Gradle 8.14.3, AGP 8.13.0, compileSdk/targetSdk 36, minSdk 24 (Java 21)
+# - iOS: Swift Package Manager (ios/App/CapApp-SPM/Package.swift, iOS 15+, NO CocoaPods/Podfile)
 
 workflows:
   android-release:
@@ -26,7 +29,7 @@ workflows:
         script: |
           npm run build
           npx cap sync android
-      - name: Decode Android Keystore & configure Gradle signing
+      - name: Decode Android Keystore & write android/key.properties
         script: |
           if [ -n "${CM_KEYSTORE:-}" ]; then
             echo "$CM_KEYSTORE" | base64 --decode > "$CM_BUILD_DIR/android/app/release.keystore"
@@ -34,7 +37,7 @@ workflows:
           storePassword=$CM_KEYSTORE_PASSWORD
           keyPassword=$CM_KEY_PASSWORD
           keyAlias=$CM_KEY_ALIAS
-          storeFile=release.keystore
+          storeFile=$CM_BUILD_DIR/android/app/release.keystore
           EOF
           else
             echo "CM_KEYSTORE not configured; building unsigned release bundle."
@@ -61,7 +64,7 @@ workflows:
           failure: true
 
   ios-release:
-    name: iOS Release (.ipa)
+    name: iOS Release (.ipa — Swift Package Manager)
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
@@ -70,40 +73,32 @@ workflows:
     environment:
       node: 22.14.0
       xcode: latest
-      cocoapods: default
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.swordforge100.app
       vars:
-        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_PROJECT: "ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "com.swordforge100.app"
     scripts:
       - name: Install dependencies
         script: npm ci
-      - name: Build web bundle & sync Capacitor iOS
+      - name: Build web bundle & sync Capacitor iOS (SPM)
         script: |
           npm run build
           npx cap sync ios
-      - name: Install CocoaPods (if Podfile present)
+      - name: Resolve Swift Package Manager dependencies
         script: |
-          if [ -f "ios/App/Podfile" ]; then
-            cd ios/App && pod install
-          fi
-      - name: Set up code signing profiles on Xcode project
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME"
+      - name: Apply App Store code signing profiles
         script: xcode-project use-profiles --project "$XCODE_PROJECT"
       - name: Build signed IPA
         script: |
-          if [ -d "$XCODE_WORKSPACE" ]; then
-            xcode-project build-ipa \
-              --workspace "$XCODE_WORKSPACE" \
-              --scheme "$XCODE_SCHEME"
-          else
-            xcode-project build-ipa \
-              --project "$XCODE_PROJECT" \
-              --scheme "$XCODE_SCHEME"
-          fi
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log

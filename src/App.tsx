@@ -5,7 +5,12 @@ import { App as CapApp } from '@capacitor/app';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { MAX_LEVEL, RESONANCE_COST_SHARDS, SHARD_UPGRADES } from './data/balance';
-import { initializeAds } from './engine/ads';
+import {
+  getPrivacyOptionsRequired,
+  initializeAds,
+  openPrivacyOptionsForm,
+  subscribePrivacyOptionsRequired,
+} from './engine/ads';
 import { sound } from './engine/sound';
 import { formatNumber } from './engine/storage';
 import { useGame } from './hooks/useGame';
@@ -23,6 +28,9 @@ export default function App() {
   const [confirmHighSell, setConfirmHighSell] = useState(false);
   const [policyDoc, setPolicyDoc] = useState<PolicyDoc | null>(null);
   const [exitToast, setExitToast] = useState(false);
+  const [privacyOptionsRequired, setPrivacyOptionsRequired] = useState(() =>
+    getPrivacyOptionsRequired(),
+  );
 
   const modalOpenRef = useRef(modalOpen);
   modalOpenRef.current = modalOpen;
@@ -43,10 +51,14 @@ export default function App() {
         sound.resume();
       }
     };
+    const unsubscribePrivacy = subscribePrivacyOptionsRequired(setPrivacyOptionsRequired);
     document.addEventListener('visibilitychange', onVisibility);
 
     if (!Capacitor.isNativePlatform()) {
-      return () => document.removeEventListener('visibilitychange', onVisibility);
+      return () => {
+        unsubscribePrivacy();
+        document.removeEventListener('visibilitychange', onVisibility);
+      };
     }
 
     // Configure dark status bar & hide splash cleanly once mounted
@@ -101,6 +113,7 @@ export default function App() {
     });
 
     return () => {
+      unsubscribePrivacy();
       document.removeEventListener('visibilitychange', onVisibility);
       void stateHandle?.remove();
       void backHandle?.remove();
@@ -579,11 +592,15 @@ export default function App() {
         adShieldRemainingToday={game.adShieldRemainingToday}
         adLoading={game.adLoading === 'shields'}
         adNotice={game.adNotice}
+        privacyOptionsRequired={privacyOptionsRequired}
         onClose={() => setModalOpen(false)}
         onBuyUpgrade={game.buyShardUpgrade}
         onBuyScroll={game.buyScroll}
         onBuyShopSword={game.buyShopSword}
         onWatchAdForShields={game.watchAdForShields}
+        onOpenPrivacyOptions={async () => {
+          await openPrivacyOptionsForm();
+        }}
         onClaimAchievement={game.claimAchievement}
         onClaimAllAchievements={game.claimAllAchievements}
         onToggleMute={game.toggleMute}

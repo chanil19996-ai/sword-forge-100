@@ -158,5 +158,6 @@ SWORD FORGE 100 is a focused, offline-capable fantasy weapon forging game built 
 | iOS AdMob 보상형 단위 ID | `src/engine/ads.ts` | `ca-app-pub-3940256099942544/1712485313` | AdMob 콘솔 발급 iOS 보상형 단위 ID |
 | Android AdMob 앱 ID | `android/app/src/main/AndroidManifest.xml` | `ca-app-pub-3940256099942544~3347511713` | AdMob 콘솔 발급 Android 앱 ID |
 | iOS AdMob 앱 ID | `ios/App/App/Info.plist` | `ca-app-pub-3940256099942544~1458002511` | AdMob 콘솔 발급 iOS 앱 ID |
+| AdMob 판매자 인증 (`app-ads.txt`) | `public/app-ads.txt` | `# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0` | 주석(`#`) 해제 후 실제 게시자 ID(`pub-...`) 입력 |
 | 앱 최종 아이콘 (1024×1024) | `assets/icon-only.png` (및 `assets/splash.png`) | 기본 생성 검 엠블럼 PNG | 최종 아트워크 덮어쓰기 후 `npm run assets:generate` |
 | Codemagic 서명 시크릿 | `codemagic.yaml` (Codemagic UI) | `CM_KEYSTORE*`, `APP_STORE_CONNECT_*` | Codemagic 환경 변수 그룹에 등록 |

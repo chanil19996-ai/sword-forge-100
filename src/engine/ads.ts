@@ -30,12 +30,38 @@ const UNAVAILABLE_MSG = '현재 광고를 불러올 수 없습니다';
 
 let initialized = false;
 let initPromise: Promise<void> | null = null;
+let privacyOptionsRequired = false;
+const privacyListeners = new Set<(required: boolean) => void>();
+
+function setPrivacyOptionsRequired(required: boolean) {
+  if (privacyOptionsRequired === required) return;
+  privacyOptionsRequired = required;
+  privacyListeners.forEach((cb) => cb(required));
+}
+
+export function getPrivacyOptionsRequired(): boolean {
+  return privacyOptionsRequired;
+}
+
+export function subscribePrivacyOptionsRequired(cb: (required: boolean) => void): () => void {
+  privacyListeners.add(cb);
+  cb(privacyOptionsRequired);
+  return () => {
+    privacyListeners.delete(cb);
+  };
+}
 
 export function isRewardedAdAvailable(): boolean {
   if (!AD_CONFIG.enabled) return false;
   return Capacitor.isNativePlatform() || AD_CONFIG.testMode;
 }
 
+/**
+ * Native AdMob startup flow (strictly ordered for Apple ATT & Google UMP compliance):
+ * 1) iOS ATT status check & request when 'notDetermined'
+ * 2) UMP requestConsentInfo() -> showConsentForm() if isConsentFormAvailable & REQUIRED
+ * 3) AdMob.initialize() after consent flow settles
+ */
 export async function initializeAds(): Promise<void> {
   if (!AD_CONFIG.enabled || !Capacitor.isNativePlatform()) return;
   if (initialized) return;
@@ -43,12 +69,7 @@ export async function initializeAds(): Promise<void> {
 
   initPromise = (async () => {
     try {
-      // 1. Initialize Google Mobile Ads SDK
-      await AdMob.initialize({
-        initializeForTesting: AD_CONFIG.testMode,
-      });
-
-      // 2. iOS App Tracking Transparency (ATT) prompt when not yet determined
+      // a) iOS App Tracking Transparency (ATT)
       if (Capacitor.getPlatform() === 'ios') {
         try {
           const tracking = await AdMob.trackingAuthorizationStatus();
@@ -56,21 +77,34 @@ export async function initializeAds(): Promise<void> {
             await AdMob.requestTrackingAuthorization();
           }
         } catch {
-          // Non-fatal on unsupported OS versions
+          // Safely ignore on unsupported OS versions or restricted devices
         }
       }
 
-      // 3. UMP (User Messaging Platform) consent check stub
-      try {
-        const consent = await AdMob.requestConsentInfo({
-          tagForUnderAgeOfConsent: false,
-        });
-        if (consent.isConsentFormAvailable && consent.status === AdmobConsentStatus.REQUIRED) {
-          await AdMob.showConsentForm();
+      // b) UMP Consent Info & Consent Form (GDPR / regulated US states)
+      if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+        try {
+          let consentInfo = await AdMob.requestConsentInfo({
+            tagForUnderAgeOfConsent: false,
+          });
+          if (
+            consentInfo.isConsentFormAvailable &&
+            consentInfo.status === AdmobConsentStatus.REQUIRED
+          ) {
+            consentInfo = await AdMob.showConsentForm();
+          }
+          setPrivacyOptionsRequired(
+            String(consentInfo.privacyOptionsRequirementStatus) === 'REQUIRED',
+          );
+        } catch {
+          // Safely ignore when offline or UMP message is not configured yet
         }
-      } catch {
-        // Safely ignore when offline or UMP form is not configured yet
       }
+
+      // c) Initialize Google Mobile Ads SDK after ATT & UMP consent flow
+      await AdMob.initialize({
+        initializeForTesting: AD_CONFIG.testMode,
+      });
 
       initialized = true;
     } catch {
@@ -81,6 +115,25 @@ export async function initializeAds(): Promise<void> {
   })();
 
   return initPromise;
+}
+
+/**
+ * Opens Google UMP Privacy Options form when privacyOptionsRequirementStatus is REQUIRED.
+ */
+export async function openPrivacyOptionsForm(): Promise<boolean> {
+  if (!Capacitor.isNativePlatform()) return false;
+  try {
+    await AdMob.showPrivacyOptionsForm();
+    const refreshed = await AdMob.requestConsentInfo({
+      tagForUnderAgeOfConsent: false,
+    });
+    setPrivacyOptionsRequired(
+      String(refreshed.privacyOptionsRequirementStatus) === 'REQUIRED',
+    );
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function getRewardedUnitId(): string {

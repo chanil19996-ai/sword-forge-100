@@ -1,0 +1,9 @@
+# SWORD FORGE 100 - Authorized Sellers for Apps (app-ads.txt)
+#
+# BEFORE PRODUCTION RELEASE:
+# 1. Check your AdMob Publisher ID (pub-XXXXXXXXXXXXXXXX) in Google AdMob Console.
+# 2. Uncomment the line below and replace pub-0000000000000000 with your real Publisher ID.
+# 3. Deploy to your developer website root (https://<your-domain>/app-ads.txt)
+#    and set the same domain as your Developer Website URL in Google Play & App Store Connect.
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

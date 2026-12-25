@@ -36,11 +36,13 @@ interface UpgradeModalProps {
   adShieldRemainingToday: number;
   adLoading: boolean;
   adNotice: string | null;
+  privacyOptionsRequired: boolean;
   onClose: () => void;
   onBuyUpgrade: (key: keyof typeof SHARD_UPGRADES) => void;
   onBuyScroll: (type: 'blessing' | 'shield') => void;
   onBuyShopSword: (targetLevel: number) => void;
   onWatchAdForShields: () => Promise<void>;
+  onOpenPrivacyOptions: () => Promise<void>;
   onClaimAchievement: (id: string) => void;
   onClaimAllAchievements: () => void;
   onToggleMute: () => void;
@@ -76,11 +78,13 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
   adShieldRemainingToday,
   adLoading,
   adNotice,
+  privacyOptionsRequired,
   onClose,
   onBuyUpgrade,
   onBuyScroll,
   onBuyShopSword,
   onWatchAdForShields,
+  onOpenPrivacyOptions,
   onClaimAchievement,
   onClaimAllAchievements,
   onToggleMute,
@@ -796,6 +800,16 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                   <span>💬 고객지원 · 확률 안내</span>
                   <span className="text-zinc-500">열기 ›</span>
                 </button>
+                {privacyOptionsRequired && (
+                  <button
+                    type="button"
+                    onClick={() => void onOpenPrivacyOptions()}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/45 hover:bg-sky-900/55 border border-sky-500/45 flex items-center justify-between text-xs font-bold text-sky-100 cursor-pointer"
+                  >
+                    <span>🔒 광고 개인정보 동의 설정</span>
+                    <span className="text-sky-300">변경 ›</span>
+                  </button>
+                )}
 
                 <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between gap-2 text-xs">
                   <div className="min-w-0">
